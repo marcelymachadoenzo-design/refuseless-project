@@ -16,7 +16,7 @@ export function PasswordField({
   const [shown, setShown] = useState(false);
   return (
     <div className="space-y-2">
-      <Label htmlFor="password">Password</Label>
+      <Label htmlFor="password">Senha</Label>
       <div className="relative">
         <Input
           id="password"
@@ -29,7 +29,7 @@ export function PasswordField({
         />
         <button
           type="button"
-          aria-label={shown ? "Hide password" : "Show password"}
+          aria-label={shown ? "Ocultar senha" : "Mostrar senha"}
           onClick={() => setShown((v) => !v)}
           className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground"
         >

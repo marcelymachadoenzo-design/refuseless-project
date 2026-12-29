@@ -7,13 +7,13 @@ export function SiteFooter() {
     <footer className="site-frame overflow-hidden border-t border-dashed">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-8">
         <Link to="/pricing" className={linkClass}>
-          Pricing
+          Preços
         </Link>
         <Link to="/login" className={linkClass}>
-          Log in
+          Entrar
         </Link>
         <Link to="/signup" className={linkClass}>
-          Sign up
+          Criar conta
         </Link>
       </div>
       <div

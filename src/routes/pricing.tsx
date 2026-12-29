@@ -13,9 +13,9 @@ import {
 } from "@/components/ui/select";
 import { filterModels, MODELS, type Model } from "@/lib/models";
 
-const TITLE = "Pricing — Sem Recusa";
+const TITLE = "Preços — Sem Recusa";
 const DESCRIPTION =
-  "Per-token prices for every Sem Recusa model. Pay as you go, with cards and crypto accepted for top-ups.";
+  "Preços por token de todos os modelos da Sem Recusa. Pague conforme o uso, com cartões e cripto aceitos para recargas.";
 
 const searchSchema = z.object({
   q: z.string().optional(),
@@ -41,33 +41,41 @@ const price = (v: string) => Number.parseFloat(v.slice(1));
 
 type SortKey = "default" | "input" | "output" | "speed";
 const SORTS: { key: SortKey; label: string; compare?: (a: Model, b: Model) => number }[] = [
-  { key: "default", label: "Default" },
-  { key: "input", label: "Input price", compare: (a, b) => price(a.input) - price(b.input) },
-  { key: "output", label: "Output price", compare: (a, b) => price(a.output) - price(b.output) },
-  { key: "speed", label: "Speed", compare: (a, b) => b.tps - a.tps },
+  { key: "default", label: "Padrão" },
+  { key: "input", label: "Preço de entrada", compare: (a, b) => price(a.input) - price(b.input) },
+  { key: "output", label: "Preço de saída", compare: (a, b) => price(a.output) - price(b.output) },
+  { key: "speed", label: "Velocidade", compare: (a, b) => b.tps - a.tps },
 ];
 
 const FAQ = [
   {
-    q: "How does billing work?",
-    a: "You prepay a balance and spend it per token. There is no subscription and no monthly minimum. Input, cached input, and output are each priced per million tokens, at the rates in the table.",
+    q: "Como funciona a cobrança?",
+    a: "Você carrega um saldo antecipado e o gasta por token. Não há assinatura nem mínimo mensal. Entrada, entrada em cache e saída têm preço por milhão de tokens, nos valores da tabela.",
   },
   {
-    q: "What is the cached input column?",
-    a: "A lower rate for input tokens the model can reuse from an earlier request with the same prefix. A stable system prompt in front of a long conversation is billed at this rate after the first call.",
+    q: "O que é a coluna de entrada em cache?",
+    a: "Um valor menor para tokens de entrada que o modelo consegue reaproveitar de uma requisição anterior com o mesmo prefixo. Um prompt de sistema estável no início de uma conversa longa é cobrado nesse valor depois da primeira chamada.",
   },
   {
-    q: "How many requests can I run at once?",
-    a: "Your concurrency limit rises as your total deposits grow. A request over the limit returns HTTP 429; retry when one of your running requests finishes.",
+    q: "Quantas requisições posso rodar ao mesmo tempo?",
+    a: "Seu limite de requisições simultâneas sobe conforme o total dos seus depósitos cresce. Uma requisição acima do limite retorna HTTP 429; tente de novo quando uma das requisições em andamento terminar.",
   },
   {
-    q: "Can I get a refund?",
-    a: "A card top-up can be refunded if you have used less than 5% of the credit it added. Email hello@semrecusa.com from your account address. Crypto payments are non-refundable.",
+    q: "Posso pedir reembolso?",
+    a: "Uma recarga por cartão pode ser reembolsada se você usou menos de 5% do crédito que ela adicionou. Escreva para hello@semrecusa.com a partir do e-mail da sua conta. Pagamentos em cripto não são reembolsáveis.",
   },
-  { q: "How do I pay?", a: "Visa, Mastercard, BTC, ETH, USDT, USDC, and XMR." },
+  { q: "Como eu pago?", a: "Visa, Mastercard, BTC, ETH, USDT, USDC e XMR." },
 ];
 
-const HEADERS = ["Model", "Input", "Cached input", "Output", "Context", "Speed", "Quantization"];
+const HEADERS = [
+  "Modelo",
+  "Entrada",
+  "Entrada em cache",
+  "Saída",
+  "Contexto",
+  "Velocidade",
+  "Quantização",
+];
 
 function Pricing() {
   const { q = "", sort } = Route.useSearch();
@@ -78,25 +86,28 @@ function Pricing() {
   const visible = filterModels(MODELS, q);
   const sorted = compare ? [...visible].sort(compare) : visible;
   const groups = [
-    { title: "Abliterated models", rows: sorted.filter((m) => m.group === "abliterated") },
-    { title: "Standard models", rows: sorted.filter((m) => m.group === "standard") },
+    { title: "Modelos abliterados", rows: sorted.filter((m) => m.group === "abliterated") },
+    { title: "Modelos padrão", rows: sorted.filter((m) => m.group === "standard") },
   ].filter((g) => g.rows.length > 0);
 
   return (
     <div className="site-frame px-6 py-12 sm:px-14">
-      <h1 className="text-4xl font-medium tracking-tight">Pricing</h1>
+      <h1 className="text-4xl font-medium tracking-tight">Preços</h1>
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Input
           type="search"
-          aria-label="Search models"
-          placeholder="Search models"
+          aria-label="Buscar modelos"
+          placeholder="Buscar modelos"
           value={q}
           onChange={(e) => {
             const value = e.target.value;
             void navigate({
               to: ".",
               replace: true,
-              search: (prev) => ({ ...(prev.sort ? { sort: prev.sort } : {}), ...(value ? { q: value } : {}) }),
+              search: (prev) => ({
+                ...(prev.sort ? { sort: prev.sort } : {}),
+                ...(value ? { q: value } : {}),
+              }),
             });
           }}
           className="h-10 w-full max-w-xs bg-muted"
@@ -114,7 +125,7 @@ function Pricing() {
             })
           }
         >
-          <SelectTrigger aria-label="Sort by" className="h-10 w-44 bg-muted">
+          <SelectTrigger aria-label="Ordenar por" className="h-10 w-44 bg-muted">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -126,7 +137,7 @@ function Pricing() {
           </SelectContent>
         </Select>
         <p className="text-sm text-muted-foreground sm:ml-auto">
-          Base URL{" "}
+          URL base{" "}
           <code className="font-mono text-xs text-foreground">https://api.semrecusa.com/v1</code>
         </p>
       </div>
@@ -176,13 +187,14 @@ function Pricing() {
         </table>
         {groups.length === 0 && (
           <p className="px-5 py-10 text-center text-sm text-muted-foreground">
-            No models match your search.
+            Nenhum modelo corresponde à sua busca.
           </p>
         )}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-        Per-token prices in USD per 1M tokens, max context, input modalities, quantization, and
-        average output speed and time to first token, for each model.
+        Preços por token em USD por 1M de tokens, contexto máximo, modalidades de entrada,
+        quantização, velocidade média de saída e tempo até o primeiro token (TTFT), para cada
+        modelo.
       </p>
 
       <section className="mt-20">
@@ -190,12 +202,12 @@ function Pricing() {
       </section>
 
       <section className="py-24 text-center">
-        <h2 className="text-4xl font-medium tracking-tight">Pay as you go</h2>
+        <h2 className="text-4xl font-medium tracking-tight">Pague conforme o uso</h2>
         <p className="mt-4 text-[17px] text-muted-foreground">
-          Cards and crypto accepted for top-ups.
+          Cartões e cripto aceitos para recargas.
         </p>
         <Button asChild className="mt-8 h-12 px-5 text-base">
-          <Link to="/signup">Create an account</Link>
+          <Link to="/signup">Criar uma conta</Link>
         </Button>
       </section>
     </div>

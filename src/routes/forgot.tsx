@@ -10,10 +10,10 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/forgot")({
   head: () => ({
     meta: [
-      { title: "Reset password — Sem Recusa" },
-      { name: "description", content: "Reset the password of your Sem Recusa account." },
-      { property: "og:title", content: "Reset password — Sem Recusa" },
-      { property: "og:description", content: "Reset the password of your Sem Recusa account." },
+      { title: "Redefinir senha — Sem Recusa" },
+      { name: "description", content: "Redefina a senha da sua conta da Sem Recusa." },
+      { property: "og:title", content: "Redefinir senha — Sem Recusa" },
+      { property: "og:description", content: "Redefina a senha da sua conta da Sem Recusa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },
@@ -28,15 +28,15 @@ function Forgot() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     // Accounts are not connected yet: no code is sent.
-    toast("Accounts are not connected yet.");
+    toast("As contas ainda não estão conectadas.");
   };
 
   return (
-    <AuthShell title="Reset password" heading="Email">
+    <AuthShell title="Redefinir senha" heading="E-mail">
       <form onSubmit={onSubmit} className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="email" className="sr-only">
-            Email
+            E-mail
           </Label>
           <Input
             id="email"
@@ -48,16 +48,16 @@ function Forgot() {
             className="h-11 bg-muted"
           />
           <p className="text-xs text-muted-foreground">
-            We will send a 6-digit code. One request every 15 minutes.
+            Vamos enviar um código de 6 dígitos. Um pedido a cada 15 minutos.
           </p>
         </div>
         <Button type="submit" className="h-11 w-full">
-          Send code
+          Enviar código
         </Button>
       </form>
       <p className="mt-5 text-center text-sm">
         <Link to="/login" className="underline underline-offset-4">
-          Back to log in
+          Voltar para o login
         </Link>
       </p>
     </AuthShell>

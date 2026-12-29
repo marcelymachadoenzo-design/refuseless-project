@@ -12,10 +12,13 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/signup")({
   head: () => ({
     meta: [
-      { title: "Create an account — Sem Recusa" },
-      { name: "description", content: "Create a Sem Recusa account to get an API key." },
-      { property: "og:title", content: "Create an account — Sem Recusa" },
-      { property: "og:description", content: "Create a Sem Recusa account to get an API key." },
+      { title: "Criar uma conta — Sem Recusa" },
+      { name: "description", content: "Crie uma conta na Sem Recusa para obter uma chave de API." },
+      { property: "og:title", content: "Criar uma conta — Sem Recusa" },
+      {
+        property: "og:description",
+        content: "Crie uma conta na Sem Recusa para obter uma chave de API.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },
@@ -25,7 +28,7 @@ export const Route = createFileRoute("/signup")({
 });
 
 // Accounts are not connected yet: the form only shows this notice.
-const notConnected = () => toast("Accounts are not connected yet.");
+const notConnected = () => toast("As contas ainda não estão conectadas.");
 
 function Signup() {
   const [email, setEmail] = useState("");
@@ -34,17 +37,17 @@ function Signup() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (password.length < 8) {
-      toast.error("Password is at least 8 characters.");
+      toast.error("A senha tem pelo menos 8 caracteres.");
       return;
     }
     notConnected();
   };
 
   return (
-    <AuthShell title="Create an account" heading="Sign up">
+    <AuthShell title="Criar uma conta" heading="Cadastro">
       <form onSubmit={onSubmit} className="space-y-5">
         <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">E-mail</Label>
           <Input
             id="email"
             type="email"
@@ -57,18 +60,18 @@ function Signup() {
         </div>
         <div>
           <PasswordField value={password} onChange={setPassword} autoComplete="new-password" />
-          <p className="mt-2 text-xs text-muted-foreground">Password is at least 8 characters.</p>
+          <p className="mt-2 text-xs text-muted-foreground">A senha tem pelo menos 8 caracteres.</p>
         </div>
         <Button type="submit" className="h-11 w-full">
-          Sign up
+          Criar conta
         </Button>
       </form>
       <OrDivider />
       <GoogleButton onClick={notConnected} />
       <p className="mt-5 text-center text-sm text-muted-foreground">
-        Already have an account?{" "}
+        Já tem uma conta?{" "}
         <Link to="/login" className="text-foreground underline underline-offset-4">
-          Log in
+          Entrar
         </Link>
       </p>
     </AuthShell>

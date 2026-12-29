@@ -12,10 +12,10 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Log in — Sem Recusa" },
-      { name: "description", content: "Log in to your Sem Recusa account." },
-      { property: "og:title", content: "Log in — Sem Recusa" },
-      { property: "og:description", content: "Log in to your Sem Recusa account." },
+      { title: "Entrar — Sem Recusa" },
+      { name: "description", content: "Entre na sua conta da Sem Recusa." },
+      { property: "og:title", content: "Entrar — Sem Recusa" },
+      { property: "og:description", content: "Entre na sua conta da Sem Recusa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/login")({
 });
 
 // Accounts are not connected yet: the form only shows this notice.
-const notConnected = () => toast("Accounts are not connected yet.");
+const notConnected = () => toast("As contas ainda não estão conectadas.");
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -37,10 +37,10 @@ function Login() {
   };
 
   return (
-    <AuthShell title="Log in" heading="Sign in">
+    <AuthShell title="Entrar" heading="Acesse sua conta">
       <form onSubmit={onSubmit} className="space-y-5">
         <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">E-mail</Label>
           <Input
             id="email"
             type="email"
@@ -53,20 +53,20 @@ function Login() {
         </div>
         <PasswordField value={password} onChange={setPassword} autoComplete="current-password" />
         <Button type="submit" className="h-11 w-full">
-          Log in
+          Entrar
         </Button>
       </form>
       <p className="mt-4 text-center text-sm">
         <Link to="/forgot" className="underline underline-offset-4">
-          Forgot password?
+          Esqueceu a senha?
         </Link>
       </p>
       <OrDivider />
       <GoogleButton onClick={notConnected} />
       <p className="mt-5 text-center text-sm text-muted-foreground">
-        No account yet?{" "}
+        Ainda não tem conta?{" "}
         <Link to="/signup" className="text-foreground underline underline-offset-4">
-          Create one
+          Crie uma
         </Link>
       </p>
     </AuthShell>

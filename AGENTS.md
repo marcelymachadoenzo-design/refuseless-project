@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shared site chrome (banner, header, footer) lives in `src/components/site/` and is rendered once in `src/routes/__root.tsx`; why: every page shares it.
+- Model names and prices live in `src/lib/models.ts`; why: the home and pricing pages must not drift apart.

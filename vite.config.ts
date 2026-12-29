@@ -10,6 +10,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Production runs self-hosted on the Sem Recusa VPS: emit a Node server
+  // (nitro node-server preset) instead of Lovable's Cloudflare worker target.
+  nitro: {
+    preset: "node-server",
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

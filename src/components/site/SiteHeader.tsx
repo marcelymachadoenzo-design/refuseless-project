@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Brand } from "./Brand";
 import { Button } from "@/components/ui/button";
+import { useSession } from "@/lib/session";
 
 // Pages that exist get a link; the rest of the original menu is shown but not yet clickable.
 const NAV: { label: string; to?: "/pricing" }[] = [
@@ -20,6 +21,7 @@ const navClass =
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const session = useSession();
 
   return (
     <>
@@ -59,17 +61,25 @@ export function SiteHeader() {
             )}
           </nav>
           <div className="flex shrink-0 items-center gap-2 justify-self-end">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="hidden h-8 text-sm sm:inline-flex"
-            >
-              <Link to="/login">Entrar</Link>
-            </Button>
-            <Button asChild size="sm" className="h-8 text-sm">
-              <Link to="/signup">Criar conta</Link>
-            </Button>
+            {session ? (
+              <Button asChild size="sm" className="h-8 text-sm">
+                <Link to="/console">Console</Link>
+              </Button>
+            ) : (
+              <>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="hidden h-8 text-sm sm:inline-flex"
+                >
+                  <Link to="/login">Entrar</Link>
+                </Button>
+                <Button asChild size="sm" className="h-8 text-sm">
+                  <Link to="/signup">Criar conta</Link>
+                </Button>
+              </>
+            )}
             <Button
               variant="ghost"
               size="icon-sm"
@@ -103,9 +113,16 @@ export function SiteHeader() {
                 </span>
               ),
             )}
-            <Link to="/login" className={`${navClass} sm:hidden`} onClick={() => setOpen(false)}>
-              Entrar
-            </Link>
+            {!session && (
+              <Link to="/login" className={`${navClass} sm:hidden`} onClick={() => setOpen(false)}>
+                Entrar
+              </Link>
+            )}
+            {session && (
+              <Link to="/console" className={navClass} onClick={() => setOpen(false)}>
+                Console
+              </Link>
+            )}
           </nav>
         )}
       </header>

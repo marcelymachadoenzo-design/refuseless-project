@@ -10,14 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConsoleRouteImport } from './routes/console'
 import { Route as ForgotRouteImport } from './routes/forgot'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ConsoleIndexRouteImport } from './routes/console/index'
+import { Route as ConsoleCarteiraRouteImport } from './routes/console/carteira'
+import { Route as ConsoleChavesRouteImport } from './routes/console/chaves'
+import { Route as ConsoleConsumoRouteImport } from './routes/console/consumo'
+import { Route as GwSplatRouteImport } from './routes/gw/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsoleRoute = ConsoleRouteImport.update({
+  id: '/console',
+  path: '/console',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotRoute = ForgotRouteImport.update({
@@ -40,13 +51,44 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsoleIndexRoute = ConsoleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ConsoleRoute,
+} as any)
+const ConsoleCarteiraRoute = ConsoleCarteiraRouteImport.update({
+  id: '/carteira',
+  path: '/carteira',
+  getParentRoute: () => ConsoleRoute,
+} as any)
+const ConsoleChavesRoute = ConsoleChavesRouteImport.update({
+  id: '/chaves',
+  path: '/chaves',
+  getParentRoute: () => ConsoleRoute,
+} as any)
+const ConsoleConsumoRoute = ConsoleConsumoRouteImport.update({
+  id: '/consumo',
+  path: '/consumo',
+  getParentRoute: () => ConsoleRoute,
+} as any)
+const GwSplatRoute = GwSplatRouteImport.update({
+  id: '/gw/$',
+  path: '/gw/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/console': typeof ConsoleRouteWithChildren
   '/forgot': typeof ForgotRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/console/carteira': typeof ConsoleCarteiraRoute
+  '/console/chaves': typeof ConsoleChavesRoute
+  '/console/consumo': typeof ConsoleConsumoRoute
+  '/gw/$': typeof GwSplatRoute
+  '/console/': typeof ConsoleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,29 +96,75 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/console/carteira': typeof ConsoleCarteiraRoute
+  '/console/chaves': typeof ConsoleChavesRoute
+  '/console/consumo': typeof ConsoleConsumoRoute
+  '/gw/$': typeof GwSplatRoute
+  '/console': typeof ConsoleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/console': typeof ConsoleRouteWithChildren
   '/forgot': typeof ForgotRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/console/carteira': typeof ConsoleCarteiraRoute
+  '/console/chaves': typeof ConsoleChavesRoute
+  '/console/consumo': typeof ConsoleConsumoRoute
+  '/gw/$': typeof GwSplatRoute
+  '/console/': typeof ConsoleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/forgot' | '/login' | '/pricing' | '/signup'
+  fullPaths:
+    | '/'
+    | '/console'
+    | '/forgot'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/console/carteira'
+    | '/console/chaves'
+    | '/console/consumo'
+    | '/gw/$'
+    | '/console/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/forgot' | '/login' | '/pricing' | '/signup'
-  id: '__root__' | '/' | '/forgot' | '/login' | '/pricing' | '/signup'
+  to:
+    | '/'
+    | '/forgot'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/console/carteira'
+    | '/console/chaves'
+    | '/console/consumo'
+    | '/gw/$'
+    | '/console'
+  id:
+    | '__root__'
+    | '/'
+    | '/console'
+    | '/forgot'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/console/carteira'
+    | '/console/chaves'
+    | '/console/consumo'
+    | '/gw/$'
+    | '/console/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConsoleRoute: typeof ConsoleRouteWithChildren
   ForgotRoute: typeof ForgotRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
   SignupRoute: typeof SignupRoute
+  GwSplatRoute: typeof GwSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -86,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/console': {
+      id: '/console'
+      path: '/console'
+      fullPath: '/console'
+      preLoaderRoute: typeof ConsoleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot': {
@@ -116,15 +211,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/console/': {
+      id: '/console/'
+      path: '/'
+      fullPath: '/console/'
+      preLoaderRoute: typeof ConsoleIndexRouteImport
+      parentRoute: typeof ConsoleRoute
+    }
+    '/console/carteira': {
+      id: '/console/carteira'
+      path: '/carteira'
+      fullPath: '/console/carteira'
+      preLoaderRoute: typeof ConsoleCarteiraRouteImport
+      parentRoute: typeof ConsoleRoute
+    }
+    '/console/chaves': {
+      id: '/console/chaves'
+      path: '/chaves'
+      fullPath: '/console/chaves'
+      preLoaderRoute: typeof ConsoleChavesRouteImport
+      parentRoute: typeof ConsoleRoute
+    }
+    '/console/consumo': {
+      id: '/console/consumo'
+      path: '/consumo'
+      fullPath: '/console/consumo'
+      preLoaderRoute: typeof ConsoleConsumoRouteImport
+      parentRoute: typeof ConsoleRoute
+    }
+    '/gw/$': {
+      id: '/gw/$'
+      path: '/gw/$'
+      fullPath: '/gw/$'
+      preLoaderRoute: typeof GwSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface ConsoleRouteChildren {
+  ConsoleCarteiraRoute: typeof ConsoleCarteiraRoute
+  ConsoleChavesRoute: typeof ConsoleChavesRoute
+  ConsoleConsumoRoute: typeof ConsoleConsumoRoute
+  ConsoleIndexRoute: typeof ConsoleIndexRoute
+}
+
+const ConsoleRouteChildren: ConsoleRouteChildren = {
+  ConsoleCarteiraRoute: ConsoleCarteiraRoute,
+  ConsoleChavesRoute: ConsoleChavesRoute,
+  ConsoleConsumoRoute: ConsoleConsumoRoute,
+  ConsoleIndexRoute: ConsoleIndexRoute,
+}
+
+const ConsoleRouteWithChildren =
+  ConsoleRoute._addFileChildren(ConsoleRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConsoleRoute: ConsoleRouteWithChildren,
   ForgotRoute: ForgotRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
   SignupRoute: SignupRoute,
+  GwSplatRoute: GwSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

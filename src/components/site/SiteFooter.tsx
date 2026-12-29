@@ -1,20 +1,31 @@
 import { Link } from "@tanstack/react-router";
 
+import { useSession } from "@/lib/session";
+
 const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 
 export function SiteFooter() {
+  const session = useSession();
   return (
     <footer className="site-frame overflow-hidden border-t border-dashed">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-8">
         <Link to="/pricing" className={linkClass}>
           Preços
         </Link>
-        <Link to="/login" className={linkClass}>
-          Entrar
-        </Link>
-        <Link to="/signup" className={linkClass}>
-          Criar conta
-        </Link>
+        {session ? (
+          <Link to="/console" className={linkClass}>
+            Console
+          </Link>
+        ) : (
+          <>
+            <Link to="/login" className={linkClass}>
+              Entrar
+            </Link>
+            <Link to="/signup" className={linkClass}>
+              Criar conta
+            </Link>
+          </>
+        )}
       </div>
       <div
         aria-hidden="true"

@@ -11,7 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { filterModels, MODELS, type Model } from "@/lib/models";
+import { useCatalog } from "@/lib/catalog";
+import { filterModels, type Model } from "@/lib/models";
 
 const TITLE = "Preços — Sem Recusa";
 const DESCRIPTION =
@@ -83,7 +84,8 @@ function Pricing() {
   const active = SORTS.find((s) => s.key === sort);
   const compare = active?.compare;
 
-  const visible = filterModels(MODELS, q);
+  const { models } = useCatalog();
+  const visible = filterModels(models, q);
   const sorted = compare ? [...visible].sort(compare) : visible;
   const groups = [
     { title: "Modelos abliterados", rows: sorted.filter((m) => m.group === "abliterated") },

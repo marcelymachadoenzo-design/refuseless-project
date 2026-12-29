@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+.output
+dist
+.wrangler
+*.log
+.vscode
+.idea
+bun-install.log
+bun-build.log
+dev.log

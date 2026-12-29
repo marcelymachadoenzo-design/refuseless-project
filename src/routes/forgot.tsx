@@ -1,11 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import { toast } from "sonner";
 
 import { AuthShell } from "@/components/site/AuthShell";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/forgot")({
   head: () => ({
@@ -23,38 +18,24 @@ export const Route = createFileRoute("/forgot")({
 });
 
 function Forgot() {
-  const [email, setEmail] = useState("");
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    // Accounts are not connected yet: no code is sent.
-    toast("As contas ainda não estão conectadas.");
-  };
-
   return (
-    <AuthShell title="Redefinir senha" heading="E-mail">
-      <form onSubmit={onSubmit} className="space-y-5">
-        <div className="space-y-2">
-          <Label htmlFor="email" className="sr-only">
-            E-mail
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="h-11 bg-muted"
-          />
-          <p className="text-xs text-muted-foreground">
-            Vamos enviar um código de 6 dígitos. Um pedido a cada 15 minutos.
-          </p>
-        </div>
-        <Button type="submit" className="h-11 w-full">
-          Enviar código
-        </Button>
-      </form>
+    <AuthShell title="Redefinir senha" heading="Recuperação de senha">
+      <div className="space-y-4 text-sm text-muted-foreground">
+        <p>
+          A recuperação de senha por e-mail ainda não está ativa: o envio de e-mails da plataforma
+          será configurado em breve.
+        </p>
+        <p>
+          Enquanto isso, fale com o suporte pelo e-mail{" "}
+          <a
+            href="mailto:hello@semrecusa.com"
+            className="text-foreground underline underline-offset-4"
+          >
+            hello@semrecusa.com
+          </a>{" "}
+          para redefinir o acesso da sua conta.
+        </p>
+      </div>
       <p className="mt-5 text-center text-sm">
         <Link to="/login" className="underline underline-offset-4">
           Voltar para o login

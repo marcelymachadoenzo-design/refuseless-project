@@ -11,7 +11,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { GatewayError, formatQuotaUsd, getSelf } from "@/lib/gateway";
-import { setSession, updateSessionUser, useSession } from "@/lib/session";
+import { getSession, setSession, updateSessionUser, useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/console")({
   head: () => ({
@@ -39,8 +39,10 @@ function ConsoleLayout() {
   const [leaving, setLeaving] = useState(false);
 
   // Guard: the console only exists for signed-in customers.
+  // getSession() reads localStorage on the client, so a hard reload of /console/*
+  // does not see the SSR snapshot (null) and bounce a signed-in user to /login.
   useEffect(() => {
-    if (!session) {
+    if (!getSession()) {
       void navigate({ to: "/login", search: { redirect: pathname }, replace: true });
     }
   }, [session, pathname, navigate]);

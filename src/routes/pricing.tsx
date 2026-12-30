@@ -63,7 +63,7 @@ const FAQ = [
   },
   {
     q: "Posso pedir reembolso?",
-    a: "Uma recarga por cartão pode ser reembolsada se você usou menos de 5% do crédito que ela adicionou. Escreva para hello@semrecusa.com a partir do e-mail da sua conta. Pagamentos em cripto não são reembolsáveis.",
+    a: "Uma recarga por cartão pode ser reembolsada se você usou menos de 5% do crédito que ela adicionou. Escreva para hello@semrecusa.com.br a partir do e-mail da sua conta. Pagamentos em cripto não são reembolsáveis.",
   },
   { q: "Como eu pago?", a: "Visa, Mastercard, BTC, ETH, USDT, USDC e XMR." },
 ];
@@ -140,7 +140,7 @@ function Pricing() {
         </Select>
         <p className="text-sm text-muted-foreground sm:ml-auto">
           URL base{" "}
-          <code className="font-mono text-xs text-foreground">https://api.semrecusa.com/v1</code>
+          <code className="font-mono text-xs text-foreground">https://api.semrecusa.com.br/v1</code>
         </p>
       </div>
 

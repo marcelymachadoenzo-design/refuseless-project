@@ -12,7 +12,7 @@ import { createFileRoute } from "@tanstack/react-router";
  */
 declare const process: { env: Record<string, string | undefined> } | undefined;
 
-const DEFAULT_GATEWAY = "http://5.222.41.38:3080";
+const DEFAULT_GATEWAY = "https://api.semrecusa.com.br";
 
 function gatewayBase(): string {
   const fromEnv = typeof process !== "undefined" ? process.env["GATEWAY_URL"] : undefined;

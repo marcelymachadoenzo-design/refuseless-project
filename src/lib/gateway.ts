@@ -6,7 +6,7 @@ import { getSession, setSession } from "./session";
  * accounts, API keys, quota and usage. Everything here talks to its REST API.
  */
 
-export const DEFAULT_GATEWAY_URL = "http://5.222.41.38:3080";
+export const DEFAULT_GATEWAY_URL = "https://api.semrecusa.com.br";
 export const QUOTA_PER_USD = 500_000;
 
 /**

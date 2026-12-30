@@ -28,10 +28,10 @@ function Forgot() {
         <p>
           Enquanto isso, fale com o suporte pelo e-mail{" "}
           <a
-            href="mailto:hello@semrecusa.com"
+            href="mailto:hello@semrecusa.com.br"
             className="text-foreground underline underline-offset-4"
           >
-            hello@semrecusa.com
+            hello@semrecusa.com.br
           </a>{" "}
           para redefinir o acesso da sua conta.
         </p>

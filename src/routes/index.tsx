@@ -123,7 +123,7 @@ const FAQ = [
   },
   {
     q: "Funciona com o código que eu já tenho?",
-    a: "Sim. Aponte um SDK da OpenAI para https://api.semrecusa.com/v1, ou um SDK da Anthropic para a mesma base com /v1/messages, e defina o id do modelo. Envie a chave de API como token Bearer. Agentes de programação como OpenCode e Pi funcionam como estão.",
+    a: "Sim. Aponte um SDK da OpenAI para https://api.semrecusa.com.br/v1, ou um SDK da Anthropic para a mesma base com /v1/messages, e defina o id do modelo. Envie a chave de API como token Bearer. Agentes de programação como OpenCode e Pi funcionam como estão.",
   },
   {
     q: "O que vocês armazenam?",
@@ -148,7 +148,7 @@ const OPENCODE_CONFIG = JSON.stringify(
       semrecusa: {
         name: "Sem Recusa",
         package: "@opencode/ai/providers/openai-compatible",
-        settings: { baseURL: "https://api.semrecusa.com/v1" },
+        settings: { baseURL: "https://api.semrecusa.com.br/v1" },
         models: Object.fromEntries(
           MODELS.map((m) => [
             m.id,
@@ -262,7 +262,7 @@ function Index() {
                 title: "Funciona com o cliente que você já tem",
                 body: (
                   <>
-                    Defina a URL base como <Code>https://api.semrecusa.com/v1</Code> e escolha o id
+                    Defina a URL base como <Code>https://api.semrecusa.com.br/v1</Code> e escolha o id
                     de um modelo. Os SDKs da OpenAI e da Anthropic, e os agentes construídos sobre
                     eles, funcionam sem outras mudanças.
                   </>

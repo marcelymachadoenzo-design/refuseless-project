@@ -189,12 +189,49 @@ export async function login(username: string, password: string): Promise<LoginDa
   });
 }
 
+export type GatewayStatus = {
+  version?: string;
+  system_name?: string;
+  register_enabled?: boolean;
+  password_register_enabled?: boolean;
+  password_login_enabled?: boolean;
+  email_verification?: boolean;
+  turnstile_check?: boolean;
+  server_address?: string;
+};
+
+/** Public runtime flags (registration, email verification, etc.). */
+export async function getStatus(): Promise<GatewayStatus> {
+  return request<GatewayStatus>("/api/status");
+}
+
+/**
+ * Registration. When the gateway has email verification enabled, the body
+ * must carry email + the 6-digit verification_code sent by sendVerificationCode.
+ */
 export async function register(input: {
   username: string;
   password: string;
   email?: string;
+  verification_code?: string;
 }): Promise<void> {
-  await request<unknown>("/api/user/register", { method: "POST", body: input });
+  const body: Record<string, string> = {
+    username: input.username,
+    password: input.password,
+  };
+  if (input.email) body["email"] = input.email;
+  if (input.verification_code) body["verification_code"] = input.verification_code;
+  await request<unknown>("/api/user/register", { method: "POST", body });
+}
+
+/** Asks the gateway to e-mail a 6-digit signup code (only when email verification is on). */
+export async function sendVerificationCode(email: string): Promise<void> {
+  await requestEnvelope<unknown>(`/api/verification?email=${encodeURIComponent(email)}`);
+}
+
+/** Asks the gateway to e-mail a password-reset link (response is always generic). */
+export async function sendPasswordResetEmail(email: string): Promise<void> {
+  await requestEnvelope<unknown>(`/api/reset_password?email=${encodeURIComponent(email)}`);
 }
 
 export async function getSelf(): Promise<GatewayUser> {
@@ -310,10 +347,22 @@ export function describeGatewayError(error: unknown): string {
   const message = error.message;
   if (error.status === 429) return "Muitas tentativas. Aguarde alguns minutos e tente de novo.";
   if (/username or password is incorrect/i.test(message)) return "Usuário ou senha incorretos.";
+  if (/email verification is enabled/i.test(message)) {
+    return "Informe o e-mail e o código de verificação.";
+  }
+  if (/email/i.test(message) && /already|in use|taken|exists/i.test(message)) {
+    return "Este e-mail já está cadastrado.";
+  }
   if (/already exists|already taken|already in use/i.test(message)) {
     return "Este nome de usuário já está em uso. Escolha outro.";
   }
-  if (/verification code/i.test(message)) return "Código de verificação inválido ou expirado.";
+  if (/verification code|reset link|invalid.*code|code.*(incorrect|expired|invalid)/i.test(message)) {
+    return "Código de verificação inválido ou expirado.";
+  }
+  if (/invalid.*email|email.*invalid|valid email/i.test(message)) return "E-mail inválido.";
+  if (/email verification.*disabled/i.test(message)) {
+    return "A confirmação por e-mail ainda não está ativada.";
+  }
   if (/disabled by administrator/i.test(message)) {
     return "O cadastro está temporariamente desativado.";
   }
